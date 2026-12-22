@@ -1352,3 +1352,7 @@ a.hero__detail:hover,
     transition: none !important;
   }
 }
+
+.hero__toggle {
+  display: none;
+}
