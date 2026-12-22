@@ -210,7 +210,83 @@ function setupMap() {
   dialog.addEventListener('close', () => content.replaceChildren());
 }
 
+// Галерея и отзывы листаются отдельно. Ссылки работают и без dialog.
+function setupLightbox() {
+  const dialog = document.querySelector('.lightbox');
+  if (!dialog?.showModal) return;
+
+  const stage = dialog.querySelector('.lightbox__stage');
+  const counter = dialog.querySelector('.lightbox__counter');
+  const zoom = dialog.querySelector('.lightbox__zoom');
+  const image = new Image();
+  image.className = 'lightbox__image';
+  stage.append(image);
+
+  let items = [];
+  let index = 0;
+
+  function setZoom(enlarged, point) {
+    const width = image.clientWidth;
+    if (enlarged && !width) return;
+    dialog.classList.toggle('lightbox_zoomed', enlarged);
+    zoom.setAttribute('aria-label', enlarged ? 'Уместить целиком' : 'Увеличить');
+    if (enlarged) {
+      const x = point ? point.offsetX / width : 0.5;
+      const y = point ? point.offsetY / image.clientHeight : 0.5;
+      image.width = Math.round(width * 2);
+      stage.scrollTo(x * image.clientWidth - stage.clientWidth / 2,
+        y * image.clientHeight - stage.clientHeight / 2);
+    } else {
+      image.removeAttribute('width');
+      stage.scrollTo(0, 0);
+    }
+  }
+
+  function showImage(position) {
+    index = (position + items.length) % items.length;
+    setZoom(false);
+    image.alt = items[index].querySelector('img').alt;
+    image.src = items[index].href;
+    counter.textContent = (index + 1) + ' / ' + items.length;
+  }
+
+  function toggleZoom(event) {
+    setZoom(!dialog.classList.contains('lightbox_zoomed'), event.target === image ? event : null);
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(group => {
+    const links = group.querySelectorAll('a');
+    links.forEach((link, position) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        items = links;
+        dialog.setAttribute('aria-label', group.dataset.gallery);
+        showImage(position);
+        dialog.showModal();
+      });
+    });
+  });
+
+  zoom.addEventListener('click', toggleZoom);
+  image.addEventListener('click', toggleZoom);
+  dialog.querySelector('.lightbox__close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lightbox__prev').addEventListener('click', () => showImage(index - 1));
+  dialog.querySelector('.lightbox__next').addEventListener('click', () => showImage(index + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showImage(index + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target === stage) dialog.close();
+  });
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+}
+
 setupMenu();
 setupTrailer();
 setupMap();
 setupBackground();
+setupLightbox();

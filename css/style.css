@@ -52,7 +52,7 @@ html {
   scroll-padding-top: 1.5rem;
 }
 
-html:has(.viewer[open]) {
+html:has(.viewer[open], .lightbox[open]) {
   overflow: hidden;
 }
 
@@ -453,6 +453,7 @@ a.hero__detail:hover,
 }
 
 .hero__toggle,
+.lightbox__button,
 .viewer__close {
   display: grid;
   place-items: center;
@@ -476,6 +477,7 @@ a.hero__detail:hover,
 }
 
 .hero__toggle:hover,
+.lightbox__button:hover,
 .viewer__close:hover {
   background-color: #324d70;
 }
@@ -576,11 +578,6 @@ a.hero__detail:hover,
   margin-top: var(--section-gap);
 }
 
-.reviews__list {
-  display: grid;
-  margin-top: clamp(2rem, 3.8vw, 3.75rem);
-}
-
 .company__inner {
   grid-template-columns: 1fr 1.16fr;
 }
@@ -589,41 +586,45 @@ a.hero__detail:hover,
   margin-top: 1rem;
 }
 
-/* 07. Отзывы зрителей */
+.company__gallery {
+  margin-top: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+/* 07. Фотографии театра и скриншоты отзывов */
+.gallery,
 .reviews__list {
-  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+  gap: clamp(.75rem, 1.6vw, 1.5rem);
+  align-items: start;
 }
 
-.review {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding-inline: clamp(1.25rem, 3vw, 3.25rem);
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+/* Пропорции колонок соответствуют исходным кадрам, без обрезки. */
+.gallery {
+  grid-template-columns: 9fr 4fr 4fr;
 }
 
-.review:first-child {
-  padding-left: 0;
+.reviews__list {
+  grid-template-columns: 1.23fr 1fr;
+  margin-top: clamp(2rem, 3.8vw, 3.75rem);
 }
 
-.review:last-child {
-  padding-right: 0;
+.gallery__item,
+.reviews__item {
+  display: block;
+  min-width: 0;
+  cursor: zoom-in;
+  transition: box-shadow var(--ease);
 }
 
-.review + .review {
-  border-left: 1px solid var(--color-line);
+.gallery__item:hover,
+.reviews__item:hover {
+  box-shadow: 0 0 0 2px var(--color-ice);
 }
 
-.review__text {
-  color: var(--color-text);
-  line-height: 1.75;
-  text-wrap: pretty;
-}
-
-.review__author {
-  margin-top: auto;
-  color: var(--color-ice);
-  font-size: 1rem;
+.gallery__image,
+.reviews__image {
+  width: 100%;
+  height: auto;
 }
 
 /* 08. Площадка и подвал */
@@ -847,7 +848,66 @@ a.hero__detail:hover,
   margin-top: 2.25rem;
 }
 
-/* 09. Карта */
+/* 09. Просмотр изображений и карта */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: clamp(.75rem, 2vw, 1.75rem);
+  background: transparent;
+  color: var(--color-title);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.25vw, 1rem);
+}
+
+.lightbox__counter {
+  min-width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__zoom {
+  margin-left: auto;
+}
+
+.lightbox__stage {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox__image {
+  flex: none;
+  margin: auto;
+  max-height: 100%;
+  cursor: zoom-in;
+}
+
+.lightbox_zoomed .lightbox__image {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.lightbox_zoomed .lightbox__plus {
+  display: none;
+}
+
 .viewer {
   width: min(92vw, 72rem);
   padding: 0;
@@ -857,6 +917,7 @@ a.hero__detail:hover,
   color: var(--color-title);
 }
 
+.lightbox::backdrop,
 .viewer::backdrop {
   background: rgb(2 5 16 / 94%);
 }
@@ -1002,22 +1063,15 @@ a.hero__detail:hover,
     grid-area: auto;
   }
 
+  .company__gallery {
+    width: min(41rem, 100% - 2 * var(--gutter));
+  }
+
   .reviews__list {
     grid-template-columns: 1fr;
     max-width: 41rem;
     margin-inline: auto;
-    gap: 1.75rem;
-  }
-
-  .review {
-    padding-inline: 0;
-    gap: .875rem;
-  }
-
-  .review + .review {
-    border-left: 0;
-    border-top: 1px solid var(--color-line);
-    padding-top: 1.75rem;
+    gap: 1.25rem;
   }
 
   .venue__actions {
@@ -1041,6 +1095,14 @@ a.hero__detail:hover,
 
 /* 11. Телефоны. Эту же границу использует выбор ролика в js/main.js. */
 @media (max-width: 45rem) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery__item_wide {
+    grid-column: 1 / -1;
+  }
+
   :root {
     --gutter: clamp(1.25rem, 6vw, 2.25rem);
     --section-gap: clamp(4.5rem, 14vw, 6rem);

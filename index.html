@@ -175,24 +175,37 @@
         </div>
         <img class="company__image" src="images/spotlight.webp" width="1050" height="590" alt="Силуэт артистки «Гелиоса» в лучах прожекторов" loading="lazy">
       </div>
+      <!-- В галерее один горизонтальный кадр и два вертикальных. -->
+      <div class="container gallery company__gallery" data-gallery="Фотографии спектаклей «Гелиоса»">
+        <a class="gallery__item gallery__item_wide" href="images/gallery/triangles.webp">
+          <img class="gallery__image" src="images/gallery/triangles.webp" width="2048" height="1365"
+            alt="Артисты со светящимися треугольниками на тёмной сцене" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery__item" href="images/gallery/lights.webp">
+          <img class="gallery__image" src="images/gallery/lights.webp" width="1365" height="2047"
+            alt="Два артиста в светящихся костюмах на фоне голубых огней" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery__item" href="images/gallery/acrobatics.webp">
+          <img class="gallery__image" src="images/gallery/acrobatics.webp" width="1365" height="2048"
+            alt="Акробатическая поддержка в синем свете прожекторов" loading="lazy" decoding="async">
+        </a>
+      </div>
     </section>
 
-    <!-- Отзывы о других спектаклях «Гелиоса» из присланных материалов. -->
+    <!-- Скриншоты отзывов о спектаклях театра. -->
     <section class="reviews container" aria-labelledby="reviews-title">
       <h2 class="heading heading_decorated reviews__title" id="reviews-title">Зрители о театре</h2>
-      <div class="reviews__list">
-        <figure class="review">
-          <blockquote class="review__text">«Команда, которая и&nbsp;правда огонь, смотришь и&nbsp;захватывает дух, восторг, боишься пошевелиться от&nbsp;переполненных эмоций».</blockquote>
-          <figcaption class="review__author">Татьяна Зайцева</figcaption>
-        </figure>
-        <figure class="review">
-          <blockquote class="review__text">«Спектакль получился очень крутой! Я&nbsp;была в&nbsp;восторге. Удачи вам в&nbsp;новых начинаниях, буду ждать новых проектов».</blockquote>
-          <figcaption class="review__author">Светлана Горохова</figcaption>
-        </figure>
-        <figure class="review">
-          <blockquote class="review__text">«Шоу просто шикарное, получили огромное удовольствие, соглашусь, что смотрели на&nbsp;одном дыхании, спасибо огромное».</blockquote>
-          <figcaption class="review__author">Ирина Ударцева</figcaption>
-        </figure>
+      <div class="reviews__list" data-gallery="Отзывы зрителей">
+        <a class="reviews__item" href="images/Otzyvy_2_1.png">
+          <img class="reviews__image" src="images/Otzyvy_2_1.png" width="904" height="737"
+            alt="Пять отзывов ВКонтакте о спектакле «Сибирь. Начало». Зрители благодарят команду и делятся впечатлениями от огненного шоу."
+            loading="lazy" decoding="async">
+        </a>
+        <a class="reviews__item" href="images/_1.png">
+          <img class="reviews__image" src="images/_1.png" width="742" height="744"
+            alt="Шесть отзывов ВКонтакте о выступлении «Гелиоса». Зрители рассказывают о походе с детьми и благодарят артистов."
+            loading="lazy" decoding="async">
+        </a>
       </div>
     </section>
 
@@ -389,6 +402,29 @@
       </div>
     </div>
   </aside>
+
+  <!-- Без JavaScript ссылки ведут прямо на фотографии и скриншоты. -->
+  <dialog class="lightbox" aria-label="Просмотр изображений">
+    <div class="lightbox__bar">
+      <button class="lightbox__button lightbox__prev" type="button" aria-label="Предыдущее изображение">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <span class="lightbox__counter" aria-live="polite" aria-atomic="true"></span>
+      <button class="lightbox__button lightbox__next" type="button" aria-label="Следующее изображение">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <button class="lightbox__button lightbox__zoom" type="button" aria-label="Увеличить">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/>
+          <path class="lightbox__plus" d="M10 7v6"/>
+        </svg>
+      </button>
+      <button class="lightbox__button lightbox__close" type="button" aria-label="Закрыть просмотр" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="lightbox__stage"></div>
+  </dialog>
 
   <!-- Без JavaScript карта открывается по прямой ссылке. -->
   <dialog class="viewer" aria-label="Карта проезда к театру">
