@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b1c">
+  <meta name="description" content="Световой шоу-спектакль «Книга сказок» театра «Гелиос». 5–7 января 2027 года в МТЦ «Космос», Тюмень. Трейлер и билеты.">
+  <title>Книга сказок — театр «Гелиос» | 5–7 января, Тюмень</title>
+  <link rel="icon" href="images/sun.png" type="image/png">
+  <link rel="preload" href="fonts/AGOpus-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/cookies.js" defer></script>
+</head>
+
+<body class="page" id="top">
+  <a class="page__skip" href="#main">К содержанию</a>
+
+  <!-- Значки можно использовать повторно через <use href="#...">. -->
+  <svg class="page__icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-date" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="3"/>
+      <path d="M7.5 3v4m9-4v4M3 10h18m-13 4h1m3 0h1m3 0h.3M8 17h1m3 0h1"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24">
+      <path d="M2 10V6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v4a2 2 0 0 0 0 4v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4a2 2 0 0 0 0-4Zm13-5v2m0 4v2m0 4v2"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M6 4.8A1.4 1.4 0 0 1 8.1 3.6l12 7.2a1.4 1.4 0 0 1 0 2.4l-12 7.2A1.4 1.4 0 0 1 6 19.2Z"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path stroke-width="3.5" d="M8 5v14M16 5v14"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m5 5 14 14M5 19 19 5"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 40 40">
+      <path fill="currentColor" stroke="none" d="M20 0C22 16 24 18 40 20 24 22 22 24 20 40 18 24 16 22 0 20 16 18 18 16 20 0Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Шапка. Адрес кассы отмечен атрибутом data-tickets во всех трёх ссылках. -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Театр «Гелиос», в начало страницы">
+        <img class="brand__image" src="images/helios.png" alt="Театр Гелиос" width="700" height="185">
+      </a>
+      <nav class="nav header__nav" id="menu" aria-label="Основная навигация">
+        <a class="nav__link" href="#about">О спектакле</a>
+        <a class="nav__link" href="#theatre">О театре</a>
+        <a class="nav__link" href="#venue">Как добраться</a>
+      </nav>
+      <div class="header__actions">
+        <span class="header__age" aria-label="Для зрителей от шести лет">6+</span>
+        <a class="button button_view_outline header__tickets" data-tickets href="https://afisha.yandex.ru/tyumen/theatre_show/kniga-skazok-gelios" target="_blank" rel="noopener noreferrer">Билеты</a>
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" hidden>
+          <span class="header__bar"></span>
+          <span class="header__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Афиша. Заголовок и даты остаются обычным текстом. -->
+    <section class="hero" aria-labelledby="title">
+      <div class="hero__media">
+        <picture>
+          <source media="(max-width: 45rem)" srcset="images/stage-mobile.webp">
+          <img class="hero__poster" src="images/stage.webp" alt="" width="1920" height="1080" fetchpriority="high">
+        </picture>
+        <!-- Скрипт выбирает один ролик и учитывает настройку уменьшения движения. -->
+        <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true"
+          data-wide="video/scene.mp4" data-mobile="video/scene-mobile.mp4"></video>
+      </div>
+      <div class="container hero__inner">
+        <p class="hero__genre">Световой шоу-спектакль</p>
+        <h1 class="hero__title" id="title">
+          Книга
+          <span class="hero__line">сказок</span>
+          <span class="hero__spark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-star"/></svg>
+          </span>
+        </h1>
+        <div class="hero__details">
+          <span class="hero__detail">
+            <svg class="icon" aria-hidden="true"><use href="#icon-date"/></svg>
+            5–7 января 2027
+          </span>
+          <a class="hero__detail" href="#venue">
+            <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+            Тюмень, МТЦ «Космос»
+          </a>
+        </div>
+        <div class="hero__actions">
+          <a class="button button_view_primary" data-tickets href="https://afisha.yandex.ru/tyumen/theatre_show/kniga-skazok-gelios" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg>
+            Купить билеты
+          </a>
+        </div>
+        <button class="hero__toggle" type="button" aria-label="Включить фоновое видео" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- О спектакле. Полный ролик со звуком загружается по нажатию. -->
+    <section class="story container" id="about" aria-labelledby="story-title">
+      <div class="story__body">
+        <p class="eyebrow">О спектакле</p>
+        <h2 class="heading story__title" id="story-title">До Нового года осталась одна страница</h2>
+        <p class="text">Молодой писатель обещал сдать книгу до&nbsp;Нового года. Сказки давно готовы, но&nbsp;каждый раз, когда он открывает рукопись, хочется переписать ещё одну строчку.</p>
+        <p class="text">А пока автор ищет нужные слова, на&nbsp;сцене вырастает зимний лес. В&nbsp;темноте загораются короны, и&nbsp;герои сказок зовут зрителей в&nbsp;игру.</p>
+      </div>
+      <div class="trailer story__trailer" id="trailer">
+        <video class="trailer__video" controls playsinline preload="none" poster="images/dancer.webp"
+          width="1280" height="720" aria-label="Полный трейлер спектакля «Книга сказок»" src="video/trailer.mp4">
+          <a href="video/trailer.mp4">Открыть трейлер</a>
+        </video>
+        <button class="trailer__start" type="button" hidden>
+          <span class="trailer__circle"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+          <span class="trailer__label">Смотреть трейлер</span>
+          <span class="trailer__time">0:37</span>
+        </button>
+        <a class="text-link trailer__fallback" href="video/trailer.mp4" hidden>Открыть видео отдельно</a>
+      </div>
+    </section>
+
+    <!-- О театре -->
+    <section class="company" id="theatre" aria-labelledby="theatre-title">
+      <div class="container company__inner">
+        <div class="company__body">
+          <p class="eyebrow">О театре</p>
+          <h2 class="heading company__title" id="theatre-title">Театр огня и&nbsp;света «Гелиос»</h2>
+          <p class="text">В «Гелиосе» артисты рассказывают истории с&nbsp;помощью танца, акробатики и&nbsp;света. В&nbsp;одних спектаклях они выступают с&nbsp;живым огнём, в&nbsp;других светятся сами костюмы и&nbsp;реквизит.</p>
+          <p class="text">Среди постановок театра&nbsp;— «Сибирь. Начало», «Белые сны» и&nbsp;«Уральские сказы».</p>
+        </div>
+        <img class="company__image" src="images/spotlight.webp" width="1050" height="590" alt="Силуэт артистки «Гелиоса» в лучах прожекторов" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Отзывы о других спектаклях «Гелиоса» из присланных материалов. -->
+    <section class="reviews container" aria-labelledby="reviews-title">
+      <h2 class="heading heading_decorated reviews__title" id="reviews-title">Зрители о театре</h2>
+      <div class="reviews__list">
+        <figure class="review">
+          <blockquote class="review__text">«Команда, которая и&nbsp;правда огонь, смотришь и&nbsp;захватывает дух, восторг, боишься пошевелиться от&nbsp;переполненных эмоций».</blockquote>
+          <figcaption class="review__author">Татьяна Зайцева</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote class="review__text">«Спектакль получился очень крутой! Я&nbsp;была в&nbsp;восторге. Удачи вам в&nbsp;новых начинаниях, буду ждать новых проектов».</blockquote>
+          <figcaption class="review__author">Светлана Горохова</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote class="review__text">«Шоу просто шикарное, получили огромное удовольствие, соглашусь, что смотрели на&nbsp;одном дыхании, спасибо огромное».</blockquote>
+          <figcaption class="review__author">Ирина Ударцева</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Площадка. Карта запрашивается только после нажатия. -->
+    <section class="venue" id="venue" aria-labelledby="venue-title">
+      <div class="container venue__inner">
+        <div class="venue__info">
+          <p class="eyebrow">Как добраться</p>
+          <h2 class="heading venue__title" id="venue-title">МТЦ «Космос»</h2>
+          <address class="venue__address">
+            <span>Тюмень, ул. Республики, 165А</span>
+            <a class="venue__phone" href="tel:+73452513851">+7 (3452) 51-38-51</a>
+          </address>
+          <div class="venue__actions">
+            <a class="button button_view_outline" href="https://yandex.ru/maps/55/tyumen/?rtext=~57.134473%2C65.577815" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+              Построить маршрут
+            </a>
+            <a class="text-link" href="https://yandex.ru/maps/55/tyumen/?ll=65.577815%2C57.134473&amp;z=17&amp;pt=65.577815%2C57.134473%2Cpm2blm" target="_blank" rel="noopener noreferrer" data-map>Показать на карте</a>
+          </div>
+        </div>
+        <div class="venue__booking">
+          <p class="venue__date">5–7 января 2027</p>
+          <a class="button button_view_primary" data-tickets href="https://afisha.yandex.ru/tyumen/theatre_show/kniga-skazok-gelios" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg>
+            Купить билеты
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand footer__brand" href="#top">
+        <img class="brand__image" src="images/helios.png" alt="Гелиос, в начало страницы" width="700" height="185" loading="lazy">
+      </a>
+      <p class="footer__info">Организатор — АНО «Театр оригинального жанра „Гелиос“»<br>ИНН 7203529561</p>
+      <a class="footer__email" href="mailto:showhelios@yandex.ru">showhelios@yandex.ru</a>
+    </div>
+    <div class="container footer__legal">
+      <a class="footer__link" href="privacy.html">Политика конфиденциальности</a>
+      <button class="footer__link" type="button" aria-controls="cookies" aria-expanded="false" data-cookie-settings hidden>
+        Настройки cookie
+      </button>
+    </div>
+  </footer>
+
+  <!-- Согласие на аналитику. Номер счётчика задаётся в js/cookies.js. -->
+  <aside class="cookies" id="cookies" aria-label="Настройки cookie" hidden>
+    <div class="container cookies__inner">
+      <div class="cookies__body">
+        <p class="cookies__question">Разрешить cookie Яндекс Метрики для подсчёта посещений?</p>
+        <a class="cookies__policy" href="privacy.html">Политика конфиденциальности</a>
+      </div>
+      <div class="cookies__actions">
+        <button class="button button_view_outline cookies__choice" type="button" data-consent="declined">Отклонить</button>
+        <button class="button button_view_primary cookies__choice" type="button" data-consent="accepted">Разрешить</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Без JavaScript карта открывается по прямой ссылке. -->
+  <dialog class="viewer" aria-label="Карта проезда к театру">
+    <form class="viewer__controls" method="dialog">
+      <button class="viewer__close" aria-label="Закрыть" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </form>
+    <div class="viewer__content"></div>
+    <a class="text-link viewer__external" target="_blank" rel="noopener noreferrer" hidden>Открыть в Яндекс Картах</a>
+  </dialog>
+  <template id="map">
+    <iframe class="viewer__map" title="МТЦ «Космос», Тюмень, ул. Республики, 165А"
+      src="https://yandex.ru/map-widget/v1/?ll=65.577815%2C57.134473&amp;z=16&amp;pt=65.577815%2C57.134473%2Cpm2blm" allowfullscreen></iframe>
+  </template>
+</body>
+</html>
