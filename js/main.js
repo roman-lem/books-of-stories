@@ -41,7 +41,7 @@ function setupMenu() {
 function setupBackground() {
   const video = document.querySelector('.hero__video');
   const button = document.querySelector('.hero__toggle');
-  const icon = button.querySelector('use');
+  const icon = button?.querySelector('use');
   const trailer = document.querySelector('.trailer__video');
   const mobile = window.matchMedia('(max-width: 45rem)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,36 +49,83 @@ function setupBackground() {
   let visible = false;
 
   function setButton(playing) {
-    button.setAttribute('aria-label', playing ? 'Приостановить фоновое видео' : 'Включить фоновое видео');
-    icon.setAttribute('href', playing ? '#icon-pause' : '#icon-play');
+    button?.setAttribute('aria-label', playing ? 'Приостановить фоновое видео' : 'Включить фоновое видео');
+    icon?.setAttribute('href', playing ? '#icon-pause' : '#icon-play');
   }
 
-  async function syncPlayback() {
-    if (!enabled || !visible || document.hidden || !trailer.paused) {
-      video.pause();
+  let request = null;
+  let objectUrl = '';
+
+  function clearSource() {
+    request?.abort();
+    request = null;
+    video.pause();
+    video.classList.remove('hero__video_ready');
+    video.removeAttribute('src');
+    video.load();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = '';
+  }
+
+  async function prepareVideo() {
+    const source = mobile.matches ? video.dataset.mobile : video.dataset.wide;
+    // При открытии index.html с диска fetch недоступен.
+    if (location.protocol === 'file:') {
+      video.src = source;
       return;
     }
 
-    const source = mobile.matches ? video.dataset.mobile : video.dataset.wide;
-    if (video.getAttribute('src') !== source) {
-      video.classList.remove('hero__video_ready');
-      video.src = source;
+    const current = new AbortController();
+    request = current;
+    if (button) button.hidden = true;
+    try {
+      // Дожидаемся всех байтов выбранной версии ролика.
+      const response = await fetch(source, { signal: current.signal });
+      if (response.status !== 200) throw new Error('HTTP ' + response.status);
+      const file = await response.blob();
+      if (current.signal.aborted) return;
+      objectUrl = URL.createObjectURL(file);
+      video.src = objectUrl;
+    } catch (error) {
+      if (current.signal.aborted) return;
+      console.warn('Не удалось загрузить фоновое видео', error);
+      enabled = false;
+      setButton(false);
+    } finally {
+      if (request === current) {
+        request = null;
+        if (button) button.hidden = false;
+      }
     }
+  }
+
+  function canPlay() {
+    return enabled && visible && !document.hidden && trailer.paused;
+  }
+
+  async function syncPlayback() {
+    if (!canPlay()) {
+      video.pause();
+      return;
+    }
+    if (request || !video.paused) return;
+    if (!video.hasAttribute('src')) await prepareVideo();
+    // Пока шла загрузка, зритель мог прокрутить страницу или включить трейлер.
+    if (!canPlay() || !video.hasAttribute('src') || !video.paused) return;
     video.muted = true;
     try {
       await video.play();
     } catch (error) {
-      // Смена файла или уход с экрана могут прервать ожидающий play().
       if (error.name === 'AbortError') return;
       enabled = false;
       setButton(false);
     }
   }
 
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    if (!trailer.paused) trailer.pause();
+  if (button) button.hidden = false;
+  button?.addEventListener('click', () => {
     enabled = video.paused;
+    if (!trailer.paused) trailer.pause();
     syncPlayback();
   });
   video.addEventListener('playing', () => {
@@ -88,15 +135,15 @@ function setupBackground() {
   video.addEventListener('pause', () => setButton(false));
   video.addEventListener('error', () => {
     video.classList.remove('hero__video_ready');
-    button.hidden = true;
+    if (button) button.hidden = true;
   });
   reducedMotion.addEventListener('change', () => {
     enabled = !reducedMotion.matches && !navigator.connection?.saveData;
     syncPlayback();
   });
   mobile.addEventListener('change', () => {
-    video.classList.remove('hero__video_ready');
-    button.hidden = false;
+    clearSource();
+    if (button) button.hidden = false;
     syncPlayback();
   });
   document.addEventListener('visibilitychange', syncPlayback);

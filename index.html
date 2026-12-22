@@ -58,6 +58,38 @@
       <div class="header__actions">
         <span class="header__age" aria-label="Для зрителей от шести лет">6+</span>
         <a class="button button_view_outline header__tickets" data-tickets href="https://afisha.yandex.ru/tyumen/theatre_show/kniga-skazok-gelios" target="_blank" rel="noopener noreferrer">Билеты</a>
+        <a
+  href="https://vk.ru/helios_show"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Мы ВКонтакте"
+  style="
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #0077ff;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  "
+  onmouseenter="this.style.transform='scale(1.1)'; this.style.backgroundColor='#2588ff'"
+  onmouseleave="this.style.transform='scale(1)'; this.style.backgroundColor='#0077ff'"
+>
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M12.785 16.241c-5.466 0-8.584-3.75-8.714-9.99h2.738c.09 4.58 2.11 6.52 3.71 6.92V6.25h2.578v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.312z"/>
+  </svg>
+</a>
         <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" hidden>
           <span class="header__bar"></span>
           <span class="header__bar"></span>
@@ -94,7 +126,7 @@
           </span>
           <a class="hero__detail" href="#venue">
             <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
-            Тюмень, МТЦ «Космос»
+            Тюмень, Центр «Космос»
           </a>
         </div>
         <div class="hero__actions">
@@ -115,7 +147,8 @@
         <p class="eyebrow">О спектакле</p>
         <h2 class="heading story__title" id="story-title">До Нового года осталась одна страница</h2>
         <p class="text">Молодой писатель обещал сдать книгу до&nbsp;Нового года. Сказки давно готовы, но&nbsp;каждый раз, когда он открывает рукопись, хочется переписать ещё одну строчку.</p>
-        <p class="text">А пока автор ищет нужные слова, на&nbsp;сцене вырастает зимний лес. В&nbsp;темноте загораются короны, и&nbsp;герои сказок зовут зрителей в&nbsp;игру.</p>
+        <p class="text">И пока автор ищет нужные слова, его сказки оживают прямо на сцене!</p>
+        <p class="text">Из темноты проступает зимний лес, вспыхивают загадочные огоньки, а сказочные герои приглашают стать частью волшебного приключения.</p>
       </div>
       <div class="trailer story__trailer" id="trailer">
         <video class="trailer__video" controls playsinline preload="none" poster="images/dancer.webp"
@@ -138,7 +171,7 @@
           <p class="eyebrow">О театре</p>
           <h2 class="heading company__title" id="theatre-title">Театр огня и&nbsp;света «Гелиос»</h2>
           <p class="text">В «Гелиосе» артисты рассказывают истории с&nbsp;помощью танца, акробатики и&nbsp;света. В&nbsp;одних спектаклях они выступают с&nbsp;живым огнём, в&nbsp;других светятся сами костюмы и&nbsp;реквизит.</p>
-          <p class="text">Среди постановок театра&nbsp;— «Сибирь. Начало», «Белые сны» и&nbsp;«Уральские сказы».</p>
+          <p class="text">Среди постановок театра&nbsp;— «Сибирь. Начало», «Белые сны», «Ворожба» и&nbsp;«Уральские сказы».</p>
         </div>
         <img class="company__image" src="images/spotlight.webp" width="1050" height="590" alt="Силуэт артистки «Гелиоса» в лучах прожекторов" loading="lazy">
       </div>
@@ -163,12 +196,115 @@
       </div>
     </section>
 
+    <section class="faq" id="faq">
+  <div class="faq__container">
+    <h2 class="faq__title">Часто задаваемые вопросы</h2>
+
+    <div class="faq__list">
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Где будет спектакль, во сколько начало и какая продолжительность?
+        </summary>
+        <div class="faq__answer">
+          <p>
+            Спектакль пройдёт в центре «Космос»
+            (бывший «Киномакс» на КПД).
+          </p>
+          <ul class="faq__schedule">
+            <li><strong>5 января</strong> — в 16:00 и 19:30</li>
+            <li><strong>6 января</strong> — в 14:00 и 18:00</li>
+            <li><strong>7 января</strong> — в 14:00 и 18:00</li>
+          </ul>
+          <p>Общая продолжительность — 1,5 часа.</p>
+        </div>
+      </details>
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Можно ли посетить мероприятие с детьми?
+        </summary>
+        <div class="faq__answer">
+          <p>
+            Нужно! До 3-х лет включительно юные зрители сидят на руках у родителей и им не нужен билет. Если ребенок старше трех лет, на него покупается полноценный билет.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Нужно ли распечатывать билеты?
+        </summary>
+        <div class="faq__answer">
+          <p>Нет.</p>
+        </div>
+      </details>
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Можно ли будет купить билеты на месте?
+        </summary>
+        <div class="faq__answer">
+          <p>Да, но лучше позаботиться об этом заранее.</p>
+        </div>
+      </details>
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Как расположены сиденья?
+        </summary>
+        <div class="faq__answer">
+          <p>Стандартный зрительный зал на 216 мест.</p>
+        </div>
+      </details>
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Есть ли актуальные промокоды?
+        </summary>
+        <div class="faq__answer">
+          <ul class="faq__promos">
+            <li>
+              <strong class="faq__promo">КАНИКУЛЫ</strong>
+              — скидка 15% при покупке от 10 билетов.
+            </li>
+            <li>
+              <strong class="faq__promo">СЕМЬЯ</strong>
+              — скидка 15% при покупке от 4 билетов.
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">
+          Пускают ли опоздавших?
+        </summary>
+        <div class="faq__answer">
+          <p>Да :)</p>
+        </div>
+      </details>
+
+    </div>
+
+    <p class="faq__contact">
+      Все остальные вопросы можете задать
+      <a
+        class="faq__link"
+        href="https://vk.ru/helios_show"
+        target="_blank"
+        rel="noopener noreferrer"
+      >в сообщениях группы ВКонтакте</a>.
+    </p>
+  </div>
+</section>
+
     <!-- Площадка. Карта запрашивается только после нажатия. -->
     <section class="venue" id="venue" aria-labelledby="venue-title">
       <div class="container venue__inner">
         <div class="venue__info">
           <p class="eyebrow">Как добраться</p>
-          <h2 class="heading venue__title" id="venue-title">МТЦ «Космос»</h2>
+          <h2 class="heading venue__title" id="venue-title">Центр «Космос»</h2>
           <address class="venue__address">
             <span>Тюмень, ул. Республики, 165А</span>
             <a class="venue__phone" href="tel:+73452513851">+7 (3452) 51-38-51</a>
@@ -199,6 +335,38 @@
       </a>
       <p class="footer__info">Организатор — АНО «Театр оригинального жанра „Гелиос“»<br>ИНН 7203529561</p>
       <a class="footer__email" href="mailto:showhelios@yandex.ru">showhelios@yandex.ru</a>
+      <a
+  href="https://vk.ru/helios_show"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Мы ВКонтакте"
+  style="
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #0077ff;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  "
+  onmouseenter="this.style.transform='scale(1.1)'; this.style.backgroundColor='#2588ff'"
+  onmouseleave="this.style.transform='scale(1)'; this.style.backgroundColor='#0077ff'"
+>
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M12.785 16.241c-5.466 0-8.584-3.75-8.714-9.99h2.738c.09 4.58 2.11 6.52 3.71 6.92V6.25h2.578v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.312z"/>
+  </svg>
+</a>
     </div>
     <div class="container footer__legal">
       <a class="footer__link" href="privacy.html">Политика конфиденциальности</a>

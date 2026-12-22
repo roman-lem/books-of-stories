@@ -1356,3 +1356,204 @@ a.hero__detail:hover,
 .hero__toggle {
   display: none;
 }
+
+/* FAQ */
+
+.faq {
+  padding: clamp(60px, 8vw, 120px) 24px;
+  color: #fff;
+}
+
+.faq__container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.faq__title {
+  margin: 0 0 clamp(32px, 5vw, 64px);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.faq__list {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.faq__item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.faq__question {
+  position: relative;
+  display: block;
+  padding: 26px 52px 26px 0;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 500;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question:hover,
+.faq__item[open] .faq__question {
+  color: #9ed8ff;
+}
+
+.faq__question:focus-visible {
+  outline: 2px solid #9ed8ff;
+  outline-offset: 4px;
+}
+
+/* Иконка раскрытия */
+
+.faq__question::before,
+.faq__question::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+
+.faq__question::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.faq__item[open] .faq__question::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+/* Ответы */
+
+.faq__answer {
+  max-width: 800px;
+  padding: 0 40px 28px 0;
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.faq__item[open] .faq__answer {
+  animation: faq-appear 0.3s ease;
+}
+
+.faq__answer p {
+  margin: 0;
+}
+
+.faq__answer p + p {
+  margin-top: 12px;
+}
+
+.faq__schedule,
+.faq__promos {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.faq__schedule {
+  margin: 16px 0;
+}
+
+.faq__promos {
+  margin: 0;
+}
+
+.faq__schedule strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+.faq__promo {
+  color: #9ed8ff;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Ссылка на ВКонтакте */
+
+.faq__contact {
+  margin: 40px 0 0;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.6;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.faq__link {
+  color: #9ed8ff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.25s ease;
+}
+
+.faq__link:hover {
+  color: #fff;
+}
+
+/* Анимация появления ответа */
+
+@keyframes faq-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 640px) {
+  .faq {
+    padding-inline: 20px;
+  }
+
+  .faq__question {
+    padding: 20px 36px 20px 0;
+  }
+
+  .faq__question::before,
+  .faq__question::after {
+    right: 2px;
+    width: 18px;
+  }
+
+  .faq__answer {
+    padding: 0 0 22px;
+  }
+
+  .faq__contact {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__item[open] .faq__answer {
+    animation: none;
+  }
+
+  .faq__question::before,
+  .faq__question::after {
+    transition: none;
+  }
+}
