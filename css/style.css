@@ -600,7 +600,7 @@ a.hero__detail:hover,
 
 /* Пропорции колонок соответствуют исходным кадрам, без обрезки. */
 .gallery {
-  grid-template-columns: 9fr 4fr 4fr;
+  grid-template-columns: 9fr 4fr 9fr;
 }
 
 .reviews__list {
@@ -1101,6 +1101,10 @@ a.hero__detail:hover,
 
   .gallery__item_wide {
     grid-column: 1 / -1;
+  }
+
+  .gallery__item_think{
+    display: none;
   }
 
   :root {

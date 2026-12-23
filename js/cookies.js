@@ -1,11 +1,32 @@
 'use strict';
 
 // Вставьте между кавычками числовой ID счётчика. Пустая строка отключает Метрику.
-const METRIKA_ID = '';
+const METRIKA_ID = '115285275';
+const MAIL_COUNTER_ID = '3831096';
+
+function initMailCounter() {
+  if (document.getElementById('tmr-code')) return;
+
+  window._tmr = window._tmr || [];
+
+  window._tmr.push({
+    id: MAIL_COUNTER_ID,
+    type: 'pageView',
+    start: Date.now()
+  });
+
+  const script = document.createElement('script');
+
+  script.id = 'tmr-code';
+  script.async = true;
+  script.src = 'https://top-fwz1.mail.ru/js/code.js';
+
+  document.head.append(script);
+}
 
 function setupCookies() {
   // Согласие для превью не переносим на подключённый счётчик.
-  const key = 'kniga-skazok:analytics:v1:' + (METRIKA_ID || 'preview');
+  const key = `kniga-skazok:analytics:v2:${METRIKA_ID}:${MAIL_COUNTER_ID}`;
   const banner = document.querySelector('.cookies');
   const settings = document.querySelector('[data-cookie-settings]');
   const choices = banner.querySelectorAll('[data-consent]');
@@ -31,31 +52,40 @@ function setupCookies() {
 
   function updateAnalytics() {
     if (consent !== 'accepted') {
-      // После отзыва согласия выгружаем уже запущенный сторонний скрипт.
       if (requested) window.location.reload();
       return;
     }
 
-    // Для локального просмотра и незаполненного ID сетевых запросов нет.
-    if (requested || !/^[1-9]\d*$/.test(METRIKA_ID) || location.protocol === 'file:') return;
+    if (requested || location.protocol === 'file:') return;
+
     requested = true;
 
-    // Очередь команд до загрузки библиотеки Яндекс Метрики.
-    window.ym = window.ym || function () {
-      window.ym.a = window.ym.a || [];
-      window.ym.a.push(arguments);
-    };
-    window.ym.l = Date.now();
+    // Яндекс Метрика
+    if (/^[1-9]\d*$/.test(METRIKA_ID)) {
+      window.ym = window.ym || function () {
+        window.ym.a = window.ym.a || [];
+        window.ym.a.push(arguments);
+      };
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://mc.yandex.ru/metrika/tag.js';
-    document.head.append(script);
-    window.ym(Number(METRIKA_ID), 'init', {
-      webvisor: false,
-      clickmap: false,
-      trackLinks: false
-    });
+      window.ym.l = Date.now();
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://mc.yandex.ru/metrika/tag.js';
+
+      document.head.append(script);
+
+      window.ym(Number(METRIKA_ID), 'init', {
+        webvisor: false,
+        clickmap: false,
+        trackLinks: false
+      });
+    }
+
+    // Top.Mail.Ru
+    if (/^[1-9]\d*$/.test(MAIL_COUNTER_ID)) {
+      initMailCounter();
+    }
   }
 
   choices.forEach(button => {
